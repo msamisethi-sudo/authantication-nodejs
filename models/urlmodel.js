@@ -11,8 +11,10 @@ redirected : {
     required : true,
    
 },
-visitedHistory :[]
-})
+visitedHistory :[{timestamps :{type : Number}}]
+},
+{timestamps:true}
+)
 
 const urlShortner =  mongoose.model("urlShortner",url)
 

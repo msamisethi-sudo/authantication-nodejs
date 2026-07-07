@@ -19,7 +19,25 @@ await urlShortner.create({
     redirected : body.url,
     visitedHistory : []
 })
-res.status(200).json({"url": `url shortid is created ${shortId}`})
+return res.render("home.ejs",{id : shortId})
+
 }
 
-module.exports = {handlecreateurlShortner}
+
+//  current analytics 
+
+async function handleAnalytics   (req,res) {
+const shortId = req.params.shortId
+const result = await urlShortner.findOne({ shortId})
+
+   return res.json({
+        totalclicks  : result.visitedHistory.length,
+        analytics : result.visitedHistory
+
+    }) 
+
+}
+
+module.exports = {handlecreateurlShortner,handleAnalytics
+
+}

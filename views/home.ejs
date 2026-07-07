@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>url shortner</h1>
+<% if (locals.id){  %>
+<p>url generated : https://localhost:8002/url/<%= id %></p>
+<%}%>
+
+ 
+<div>
+    <form action="/url" method="POST">
+    <label for="">enter original url or redirected</label>
+ <input type="text" name="url" placeholder="https://www.example.com">
+ <button type="submit">generate</button>
+    </form>
+</div>
+   
+      <div>
+        <% if (locals.urls) { %>
+         <table>
+            <thead>
+                <th>Sr No </th>
+                <th>ShortId</th>
+                <th>Redirected</th>
+                <th>Total clicks</th>
+            </thead>
+            <td></td>
+            <tbody>
+                <tr>
+                <% urls.forEach((url,index) => { %>
+                <td><%= index+1 %></td>
+                <td><%= url.shortId %></td>
+                <td><%= url.redirected %></td>
+                <td><%= url.visitedHistory.length %></td> </tr>
+                <% }) %>
+               
+            </tbody>
+         </table>
+        <% } %>
+      </div>
+</body>
+</html>
