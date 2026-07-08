@@ -5,8 +5,11 @@ const {handleconnection} = require("./connection.js")
 const  mongoose  = require("mongoose")
 const router = require("./routes/urlroute.js")
 const path = require('path')
+// 
 const urlShortner = require("./models/urlmodel.js")
 const staticRouter = require("./routes/staticRouter.js")
+const userRouter = require("./routes/userRouter.js")
+
 app.use(express.json())
 app.use(express.urlencoded({extended:false}))
 app.use("/url" ,router)
@@ -17,8 +20,9 @@ app.set('views',path.resolve("./views"))
 
 // ui for ejs
 
-app.use("/",staticRouter)
 
+app.use("/user",userRouter)
+app.use("/",staticRouter)
 // app.get("/:shortId",async (req,res)=>{
 // const shortId = req.params.shortId
 // const enter = await urlShortner.findOneAndUpdate({shortId},{$push:{visitedHistory:{timestamps : Date.now()}}})
